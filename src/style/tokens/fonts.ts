@@ -3,7 +3,7 @@ import { defineTokens } from "@pandacss/dev";
 export const fonts = defineTokens.fonts({
   body: { value: "'Jaldi', sans-serif" },
   heading: { value: "'Jaldi', sans-serif" },
-  title: { value: "'Geostar', serif" },
+  title: { value: "'Share Tech Mono', monospace" },
 });
 
 export const fontSizes = defineTokens.fontSizes({

@@ -6,17 +6,20 @@ export const buttonRecipe = defineRecipe({
   base: {
     fontFamily: "body",
     fontSize: "md",
+    width: "195px",
     padding: "10px 32px",
     borderRadius: "100px",
-    backgroundColor: "primary.button",
     color: "secondary.text",
+    backgroundColor: "primary.button",
     border: "none",
     cursor: "pointer",
-    _hover: {
-      backgroundColor: "accent.button",
-    },
-    _active: {
-      backgroundColor: "accent.button",
+    transition: "background-color 0.2s ease",
+    _hover: { backgroundColor: "accent.button" },
+    _active: { backgroundColor: "accent.button" },
+    _focusVisible: {
+      outline: "2px solid",
+      outlineColor: "accent.text",
+      outlineOffset: "3px",
     },
   },
 });

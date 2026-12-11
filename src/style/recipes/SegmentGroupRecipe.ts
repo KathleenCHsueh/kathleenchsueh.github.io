@@ -5,17 +5,23 @@ export const segmentGroupRecipe = defineSlotRecipe({
   className: "segmentGroup",
   description: "Recipe for the Segment Group component",
   slots: segmentGroupAnatomy.keys(),
+  staticCss: ["*"],
   base: {
     root: {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
       gap: "4em",
+      "&[data-orientation=vertical]": {
+        flexDirection: "column",
+        gap: "40px",
+      },
     },
     indicator: {},
     item: {
       fontFamily: "body",
       color: "primary.text",
+      cursor: "pointer",
       _checked: {
         color: "accent.text",
       },
@@ -28,6 +34,11 @@ export const segmentGroupRecipe = defineSlotRecipe({
   },
   variants: {
     size: {
+      xl: {
+        item: {
+          fontSize: "lllg",
+        },
+      },
       lg: {
         item: {
           fontSize: "lg",
@@ -35,7 +46,7 @@ export const segmentGroupRecipe = defineSlotRecipe({
       },
       md: {
         item: {
-          fontSize: "md",
+          fontSize: "xmd",
         },
       },
     },

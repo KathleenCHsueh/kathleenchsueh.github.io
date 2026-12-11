@@ -1,29 +1,26 @@
-import { useEffect } from "react";
-import HeroSection from "@components/homepage/HeroSection";
-import PageContainer from "@components/PageContainer";
-import PortfolioSection from "@components/homepage/PortfolioSection";
-import IntroSection from "@components/homepage/IntroSection";
-import ContactSection from "@components/homepage/ContactSection";
-import { useLocation } from "react-router-dom";
+import { css } from "@styled-system/css";
+import ContactSection from "@/components/home/ContactSection";
+import HeroSection from "@/components/home/HeroSection";
+import PortfolioSection from "@/components/home/PortfolioSection";
+import { CONTACT_ID } from "@/config/routes";
+import { useScrollToHash } from "@/hooks/useScrollToHash";
 
 const HomePage = () => {
-  const location = useLocation();
-  useEffect(() => {
-    if (location.hash === "#contact") {
-      setTimeout(() => {
-        const el = document.getElementById("contact");
-        el?.scrollIntoView({ behavior: "smooth" });
-      }, 0);
-    }
-  }, [location.hash]);
+  useScrollToHash(CONTACT_ID);
 
   return (
-    <PageContainer>
+    <main
+      className={css({
+        display: "flex",
+        flexDirection: "column",
+        overflowX: "clip",
+      })}
+    >
       <HeroSection />
       <PortfolioSection />
-      <IntroSection />
-      <ContactSection id="contact" />
-    </PageContainer>
+      <div className={css({ height: "214px", lg: { height: "225px" } })} />
+      <ContactSection />
+    </main>
   );
 };
 

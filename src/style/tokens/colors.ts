@@ -15,5 +15,10 @@ export const colors = defineTokens.colors({
   background: {
     dark: { value: "#142030" },
     blue: { value: "#183745" },
+    purple: { value: "#3B1F3F" },
   },
+  border: {
+    subtle: { value: "#1C3242" },
+  },
+  placeholder: { value: "#D9D9D9" },
 });
