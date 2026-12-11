@@ -1,9 +1,9 @@
 import { css } from "@styled-system/css";
 import Media from "@/components/project/Media";
-import { Body, Paragraphs, SubHeading } from "@/components/project/Typography";
+import { Paragraphs, SubHeading } from "@/components/project/Typography";
 import { fromRoadToRiver } from "@/data/fromRoadToRiver";
 
-const { heading, shotList, shotListPages, paragraphs, closing } =
+const { heading, shotList, shotListPages, paragraphs } =
   fromRoadToRiver.storyWriting;
 
 const StoryWritingSection = () => (
@@ -11,13 +11,13 @@ const StoryWritingSection = () => (
     className={css({
       display: "grid",
       gridTemplateColumns: "1fr",
-      gridTemplateAreas: `"heading" "text" "closing" "media"`,
+      gridTemplateAreas: `"heading" "text" "media"`,
       gap: "24px",
       marginTop: "40px",
       lg: {
         gridTemplateColumns: "410px 1fr",
-        gridTemplateRows: "auto 1fr auto",
-        gridTemplateAreas: `"media heading" "media text" "closing closing"`,
+        gridTemplateRows: "auto 1fr",
+        gridTemplateAreas: `"media heading" "media text"`,
         columnGap: "45px",
         marginTop: "56px",
       },
@@ -61,7 +61,6 @@ const StoryWritingSection = () => (
       </div>
     </div>
     <Paragraphs items={paragraphs} className={css({ gridArea: "text" })} />
-    <Body className={css({ gridArea: "closing" })}>{closing}</Body>
   </div>
 );
 
